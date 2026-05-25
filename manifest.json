@@ -1,20 +1,19 @@
 {
   "name": "Dark Library PWA",
   "short_name": "Library",
-  "description": "Локальный архив книг в строгом стиле.",
-  "start_url": "/index.html",
+  "start_url": "index.html",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background-color": "#f5f7fa",
+  "theme-color": "#4169e1",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "https://ui-avatars.com/api/?name=L&background=4169e1&color=fff&size=192&font-size=0.5&bold=true",
+      "src": "icon-192.png",
       "type": "image/png",
       "sizes": "192x192"
     },
     {
-      "src": "https://ui-avatars.com/api/?name=L&background=4169e1&color=fff&size=512&font-size=0.5&bold=true",
+      "src": "book.svg",
       "type": "image/png",
       "sizes": "512x512"
     }
