@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+    <meta name="theme-color" content="#000000">
+    <title>Архив Книг</title>
+</head>
+<body>
+
+    <h1>Библиотека</h1>
+    <div class="subtitle">Интеграция текстов</div>
+
+    <button id="resume-btn" class="resume-btn">Продолжить чтение</button>
+
+    <div class="section-title">Русская классика</div>
+    <ul class="book-list">
+        <li class="book-item" data-file="besy.txt">
+            <div class="book-title">Бесы</div>
+            <div class="book-author">Ф. Достоевский</div>
+        </li>
+        <li class="book-item" data-file="karamazovy.fb2">
+            <div class="book-title">Братья Карамазовы</div>
+            <div class="book-author">Ф. Достоевский</div>
+        </li>
+    </ul>
+
+    <div class="section-title">Современная проза</div>
+    <ul class="book-list">
+        <li class="book-item" data-file="meridian.fb2">
+            <div class="book-title">Кровавый меридиан</div>
+            <div class="book-author">К. Маккарти</div>
+        </li>
+    </ul>
+
+    <div class="section-title">Космический ужас</div>
+    <ul class="book-list">
+        <li class="book-item" data-file="cthulhu.fb2">
+            <div class="book-title">Зов Ктулху</div>
+            <div class="book-author">Г. Ф. Лавкрафт</div>
+        </li>
+        <li class="book-item" data-file="mountains.fb2">
+            <div class="book-title">Хребты Безумия</div>
+            <div class="book-author">Г. Ф. Лавкрафт</div>
+        </li>
+    </ul>
+
+    <script>
+        
+        document.querySelectorAll('.book-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const fileName = item.getAttribute('data-file');
+                window.location.href = `reader.html?book=${fileName}`;
+            });
+        });
+
+        
+        const lastBook = localStorage.getItem('last_read_book');
+        if (lastBook) {
+            const resumeBtn = document.getElementById('resume-btn');
+            resumeBtn.style.display = 'block';
+            resumeBtn.addEventListener('click', () => {
+                window.location.href = `reader.html?book=${lastBook}`;
+            });
+        }
+
+       
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+</body>
+</html>

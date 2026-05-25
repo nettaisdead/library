@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Читалка</title>
+</head>
+<body>
+
+    <div class="reader-container">
+        <a href="index.html" class="nav-back">← Назад в библиотеку</a>
+        <div id="content">Загрузка книги...</div>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const bookFile = params.get('book');
+        const container = document.getElementById('content');
+
+        if (!bookFile) {
+            container.innerText = "Книга не выбрана.";
+        } else {
+            
+            localStorage.setItem('last_read_book', bookFile);
+
+            fetch(`books/${bookFile}`)
+                .then(response => {
+                    if (!response.ok) throw new Error("Файл не найден");
+                    return response.text();
+                })
+                .then(data => {
+                    
+                    if (bookFile.endsWith('.fb2')) {
+                        const parser = new DOMParser();
+                        const xmlDoc = parser.parseFromString(data, "text/xml");
+                        const paragraphs = xmlDoc.getElementsByTagName("p");
+                        
+                        let cleanText = "";
+                        for (let i = 0; i < paragraphs.length; i++) {
+                            cleanText += paragraphs[i].textContent + "\n\n";
+                        }
+                        container.innerText = cleanText || "Не удалось распарсить FB2.";
+                    } else {
+                        container.innerText = data;
+                    }
+
+                   
+                    const savedScroll = localStorage.getItem(`scroll_${bookFile}`);
+                    if (savedScroll) {
+                        setTimeout(() => {
+                            window.scrollTo({
+                                top: parseInt(savedScroll, 10),
+                                behavior: 'smooth'
+                            });
+                        }, 100);
+                    }
+
+                    
+                    let scrollTimeout;
+                    window.addEventListener('scroll', () => {
+                        clearTimeout(scrollTimeout);
+                        scrollTimeout = setTimeout(() => {
+                            localStorage.setItem(`scroll_${bookFile}`, window.scrollY);
+                        }, 250);
+                    });
+
+                })
+                .catch(err => {
+                    container.innerText = "Ошибка загрузки книги. Убедись, что файл лежит в папке books/.";
+                    console.error(err);
+                });
+        }
+    </script>
+</body>
+</html>
