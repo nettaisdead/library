@@ -9,10 +9,14 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/2232/2232688.png",
-      "sizes": "512x512",
+      "src": "https://ui-avatars.com/api/?name=L&background=4169e1&color=fff&size=192&font-size=0.5&bold=true",
       "type": "image/png",
-      "purpose": "any maskable"
+      "sizes": "192x192"
+    },
+    {
+      "src": "https://ui-avatars.com/api/?name=L&background=4169e1&color=fff&size=512&font-size=0.5&bold=true",
+      "type": "image/png",
+      "sizes": "512x512"
     }
   ]
 }
